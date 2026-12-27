@@ -44,7 +44,7 @@ export default function BMIResultsCard({ unit, weight, height }: Props) {
         <>
           <div className="flex flex-col gap-y-2 truncate md:flex-1">
             <p className="text-preset-6-semi-bold text-white">Your BMI is...</p>
-            <p className="text-preset-2 xl:text-preset-1 truncate text-white">
+            <p className="text-preset-2 xl:text-preset-1 max-w-40.5 truncate text-white">
               {bmi.toFixed(1)}
             </p>
           </div>

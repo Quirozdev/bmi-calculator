@@ -46,6 +46,7 @@ export default function BMIForm() {
             value={height}
             name="height"
             unit="cm"
+            decimals={2}
             onChange={(value) => setHeight(value)}
           />
           <NumberInput
@@ -53,6 +54,7 @@ export default function BMIForm() {
             value={weight}
             name="weight"
             unit="kg"
+            decimals={2}
             onChange={(value) => setWeight(value)}
           />
         </div>
@@ -64,6 +66,7 @@ export default function BMIForm() {
               value={height}
               name="height"
               unit="ft"
+              decimals={2}
               onChange={(value) => setHeight(value)}
             />
             <NumberInput
@@ -79,6 +82,7 @@ export default function BMIForm() {
               value={weight}
               name="weight"
               unit="st"
+              decimals={2}
               onChange={(value) => setWeight(value)}
             />
             <NumberInput
