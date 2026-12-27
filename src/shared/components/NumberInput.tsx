@@ -16,7 +16,7 @@ export default function NumberInput({
   onChange,
 }: Props) {
   return (
-    <label className="flex cursor-pointer flex-col gap-y-2">
+    <label className="flex flex-1 cursor-pointer flex-col gap-y-2">
       <span className="text-preset-7-regular text-grey-500 min-h-lh">
         {label}
       </span>
