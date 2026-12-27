@@ -1,5 +1,8 @@
+import { cn } from "@/shared/utils/cn";
+
 interface Props {
-  label?: string;
+  label: string;
+  hideLabel?: boolean;
   name: string;
   value: string;
   unit: string;
@@ -9,6 +12,7 @@ interface Props {
 
 export default function NumberInput({
   label,
+  hideLabel = false,
   name,
   value,
   unit,
@@ -17,7 +21,12 @@ export default function NumberInput({
 }: Props) {
   return (
     <label className="flex flex-1 cursor-pointer flex-col gap-y-2">
-      <span className="text-preset-7-regular text-grey-500 min-h-lh">
+      <span
+        className={cn(
+          "text-preset-7-regular text-grey-500 min-h-lh",
+          hideLabel && "opacity-0",
+        )}
+      >
         {label}
       </span>
       <span className="border-grey-500 flex items-center gap-x-6 rounded-xl border p-6 has-focus:border-blue-500">

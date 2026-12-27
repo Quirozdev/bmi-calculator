@@ -70,6 +70,8 @@ export default function BMIForm() {
               onChange={(value) => setHeight(value)}
             />
             <NumberInput
+              label="Inches"
+              hideLabel
               value={inches}
               name="inches"
               unit="in"
@@ -86,6 +88,8 @@ export default function BMIForm() {
               onChange={(value) => setWeight(value)}
             />
             <NumberInput
+              label="Pounds"
+              hideLabel
               value={pounds}
               name="pounds"
               unit="lbs"
