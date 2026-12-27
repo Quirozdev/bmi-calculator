@@ -4,7 +4,7 @@ import PatternCurvedLineRight from "@/assets/images/pattern-curved-line-right.sv
 
 export default function BMILimitationsSection() {
   return (
-    <section className="relative flex flex-col gap-y-14 overflow-x-clip px-6 md:px-10 xl:mx-auto xl:max-w-6xl xl:flex-row">
+    <section className="relative flex flex-col gap-y-14 overflow-x-clip px-6 pb-8 md:px-10 xl:mx-auto xl:max-w-6xl xl:flex-row xl:pb-1100">
       <img
         src={PatternCurvedLineRight}
         alt=""
