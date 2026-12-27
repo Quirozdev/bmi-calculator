@@ -2,8 +2,10 @@ import {
   calculateBMI,
   getBMILabel,
   getHealthyWeightRange,
+  getHealthyWeightRangeImperial,
   getHealthyWeightRangeLabel,
 } from "@/features/bmi/lib/bmi";
+import { getImperialHeightFromInches } from "@/features/units/lib/units";
 import type { Unit } from "@/features/units/model/unit.types";
 
 interface Props {
@@ -20,6 +22,13 @@ export default function BMIResultsCard({ unit, weight, height }: Props) {
   const bmiLabel = getBMILabel(bmi);
 
   const { min, max } = getHealthyWeightRange(height);
+
+  const { feet, inches } = getImperialHeightFromInches(height);
+
+  const { min: minImperial, max: maxImperial } = getHealthyWeightRangeImperial(
+    feet,
+    inches,
+  );
 
   return (
     // 75px is the half of this div on tablet, desktop devices, its hard coded like this because giving rounded-full causes the other corners to not have radius
@@ -43,7 +52,11 @@ export default function BMIResultsCard({ unit, weight, height }: Props) {
             Your BMI suggests you’re a {bmiLabel}. Your ideal weight is between{" "}
             {""}
             <span className="text-preset-7-bold">
-              {getHealthyWeightRangeLabel(unit, min, max)}
+              {getHealthyWeightRangeLabel(
+                unit,
+                unit === "metric" ? min : minImperial,
+                unit === "metric" ? max : maxImperial,
+              )}
             </span>
           </p>
         </>

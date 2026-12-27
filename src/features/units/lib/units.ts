@@ -6,10 +6,16 @@ export function getImperialWeight(stones: number, pounds: number) {
   return (stones * 14 + pounds) * 703;
 }
 
+export function getImperialHeightFromInches(totalInches: number) {
+  const feet = Math.floor(totalInches / 12);
+  const inches = totalInches % 12;
+
+  return { feet, inches };
+}
+
 export function getImperialWeightFromPounds(totalPounds: number) {
-  const roundedPounds = Math.round(totalPounds * 10) / 10;
-  const stones = Math.floor(roundedPounds / 14);
-  const pounds = Number((roundedPounds % 14).toFixed(1));
+  const stones = Math.floor(totalPounds / 14);
+  const pounds = totalPounds % 14;
 
   return { stones, pounds };
 }
