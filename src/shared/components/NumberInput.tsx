@@ -27,7 +27,7 @@ export default function NumberInput({
           onChange={(e) =>
             onChange(parseFloat(parseFloat(e.target.value).toFixed(2)) + "")
           }
-          className="text-preset-4 placeholder:text-grey-500 w-full text-blue-900 outline-none"
+          className="text-preset-4 placeholder:text-grey-500 w-full [appearance:textfield] text-blue-900 outline-none [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
         />
         <span className="text-preset-4 text-blue-500">{unit}</span>
       </span>
