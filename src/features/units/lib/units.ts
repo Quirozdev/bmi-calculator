@@ -17,5 +17,5 @@ export function getImperialWeightFromPounds(totalPounds: number) {
   const stones = Math.floor(totalPounds / 14);
   const pounds = totalPounds % 14;
 
-  return { stones, pounds };
+  return { stones, pounds: Math.floor(pounds) };
 }

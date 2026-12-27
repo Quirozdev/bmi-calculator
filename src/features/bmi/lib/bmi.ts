@@ -64,5 +64,5 @@ export function getHealthyWeightRangeLabel(
   const { stones: maxStones, pounds: maxPounds } =
     getImperialWeightFromPounds(max);
 
-  return `${minStones}st ${minPounds.toFixed(1)}lbs - ${maxStones}st ${maxPounds.toFixed(1)}lbs.`;
+  return `${minStones}st ${minPounds}lbs - ${maxStones}st ${maxPounds}lbs.`;
 }
