@@ -1,3 +1,4 @@
+import BMILimitationsSection from "@/features/bmi/components/BMILimitationsSection";
 import BMIMeaningSection from "@/features/bmi/components/BMIMeaningSection";
 import HeroSection from "@/features/bmi/components/HeroSection";
 import RecommendationsSection from "@/features/bmi/components/RecommendationsSection";
@@ -10,6 +11,7 @@ function App() {
         <HeroSection />
         <BMIMeaningSection />
         <RecommendationsSection />
+        <BMILimitationsSection />
       </main>
     </div>
   );
