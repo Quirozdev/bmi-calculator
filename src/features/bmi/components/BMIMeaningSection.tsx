@@ -3,7 +3,7 @@ import PatternCurvedLineLeft from "@/assets/images/pattern-curved-line-left.svg"
 
 export default function BMIMeaningSection() {
   return (
-    <section className="relative -left-6 flex w-screen flex-col gap-y-12 md:-left-10 md:flex-row md:items-center md:gap-x-900 xl:left-0 xl:mx-auto xl:w-full xl:max-w-6xl xl:items-end">
+    <section className="relative flex flex-col gap-y-12 md:flex-row md:items-center md:gap-x-900 xl:mx-auto xl:w-full xl:max-w-6xl xl:items-end">
       <img
         src={PatternCurvedLineLeft}
         alt=""

@@ -3,7 +3,7 @@ import Logo from "@/shared/components/Logo";
 
 export default function HeroSection() {
   return (
-    <section className="flex flex-col items-center gap-y-8 md:gap-y-10 xl:mx-auto xl:max-w-6xl xl:items-start xl:gap-y-6">
+    <section className="flex flex-col items-center gap-y-8 px-6 md:gap-y-10 md:px-10 xl:mx-auto xl:max-w-6xl xl:items-start xl:gap-y-6">
       <Logo />
       <div className="flex flex-col gap-y-8 md:gap-y-10 xl:flex-row xl:items-center xl:gap-x-8">
         <div className="flex flex-col gap-y-8 xl:max-w-141">
