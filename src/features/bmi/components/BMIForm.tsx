@@ -99,12 +99,12 @@ export default function BMIForm() {
         weight={
           selectedUnitType === "metric"
             ? parseFloat(weight)
-            : getImperialWeight(parseInt(weight), parseInt(pounds))
+            : getImperialWeight(parseFloat(weight), parseFloat(pounds))
         }
         height={
           selectedUnitType === "metric"
             ? parseFloat(height)
-            : getImperialHeight(parseInt(height), parseInt(inches))
+            : getImperialHeight(parseFloat(height), parseFloat(inches))
         }
       />
     </form>

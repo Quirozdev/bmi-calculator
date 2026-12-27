@@ -26,11 +26,15 @@ export default function NumberInput({
           placeholder="0"
           name={name}
           value={value}
-          onChange={(e) =>
+          onChange={(e) => {
+            if (e.target.value === "") {
+              onChange("");
+              return;
+            }
             onChange(
               parseFloat(parseFloat(e.target.value).toFixed(decimals)) + "",
-            )
-          }
+            );
+          }}
           className="text-preset-4 placeholder:text-grey-500 w-full [appearance:textfield] text-blue-900 outline-none [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
         />
         <span className="text-preset-4 text-blue-500">{unit}</span>

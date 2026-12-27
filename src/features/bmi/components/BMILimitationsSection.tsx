@@ -10,7 +10,7 @@ export default function BMILimitationsSection() {
         alt=""
         className="absolute top-70 left-40 hidden xl:block"
       />
-      <div className="flex flex-col gap-y-8 xl:xl:max-w-141 xl:min-w-141">
+      <div className="flex flex-col gap-y-8 xl:max-w-141 xl:min-w-141">
         <h2 className="text-preset-3 xl:text-preset-2 text-center text-blue-900 xl:text-left">
           Limitations of BMI
         </h2>
