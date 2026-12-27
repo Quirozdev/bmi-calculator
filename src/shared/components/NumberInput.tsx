@@ -1,0 +1,34 @@
+interface Props {
+  label: string;
+  name: string;
+  value: string;
+  unit: string;
+  onChange: (value: string) => void;
+}
+
+export default function NumberInput({
+  label,
+  name,
+  value,
+  unit,
+  onChange,
+}: Props) {
+  return (
+    <label className="flex flex-col gap-y-2">
+      <span className="text-preset-7-regular text-grey-500">{label}</span>
+      <span className="border-grey-500 flex items-center gap-x-6 rounded-xl border p-6 has-focus:border-blue-500">
+        <input
+          type="number"
+          placeholder="0"
+          name={name}
+          value={value}
+          onChange={(e) =>
+            onChange(parseFloat(parseFloat(e.target.value).toFixed(2)) + "")
+          }
+          className="text-preset-4 placeholder:text-grey-500 w-full text-blue-900 outline-none"
+        />
+        <span className="text-preset-4 text-blue-500">{unit}</span>
+      </span>
+    </label>
+  );
+}

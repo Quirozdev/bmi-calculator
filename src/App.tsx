@@ -1,10 +1,11 @@
+import HeroSection from "@/features/bmi/components/HeroSection";
+
 function App() {
   return (
-    <div className="bg-gradient-1 min-h-dvh w-full">
-      <main>
-        <p className="text-preset-7-bold">Test bold</p>
-        <p className="text-preset-1">Test semibold </p>
-        <p className="text-preset-6-regular">Test regular</p>
+    <div className="relative min-h-dvh w-full">
+      <div className="bg-gradient-1 absolute top-0 -z-10 h-[60%] w-full rounded-b-[35px] xl:h-[70%] xl:w-[60%]"></div>
+      <main className="px-6 py-8 md:px-10 xl:py-1100">
+        <HeroSection />
       </main>
     </div>
   );
