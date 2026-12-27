@@ -1,5 +1,5 @@
 interface Props {
-  label: string;
+  label?: string;
   name: string;
   value: string;
   unit: string;
@@ -15,7 +15,9 @@ export default function NumberInput({
 }: Props) {
   return (
     <label className="flex flex-col gap-y-2">
-      <span className="text-preset-7-regular text-grey-500">{label}</span>
+      <span className="text-preset-7-regular text-grey-500 min-h-lh">
+        {label}
+      </span>
       <span className="border-grey-500 flex items-center gap-x-6 rounded-xl border p-6 has-focus:border-blue-500">
         <input
           type="number"

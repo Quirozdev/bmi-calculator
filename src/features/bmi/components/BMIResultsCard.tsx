@@ -2,17 +2,20 @@ import {
   calculateBMI,
   getBMILabel,
   getHealthyWeightRange,
+  getHealthyWeightRangeLabel,
 } from "@/features/bmi/lib/bmi";
+import type { Unit } from "@/features/units/model/unit.types";
 
 interface Props {
+  unit: Unit;
   weight: number;
   height: number;
 }
 
-export default function BMIResultsCard({ weight, height }: Props) {
+export default function BMIResultsCard({ unit, weight, height }: Props) {
   const containsEmptyValues = !weight || !height;
 
-  const bmi = calculateBMI(weight, height);
+  const bmi = calculateBMI(unit, weight, height);
 
   const bmiLabel = getBMILabel(bmi);
 
@@ -40,7 +43,7 @@ export default function BMIResultsCard({ weight, height }: Props) {
             Your BMI suggests you’re a {bmiLabel}. Your ideal weight is between{" "}
             {""}
             <span className="text-preset-7-bold">
-              {min.toFixed(1)}kgs - {max.toFixed(1)}kgs.
+              {getHealthyWeightRangeLabel(unit, min, max)}
             </span>
           </p>
         </>

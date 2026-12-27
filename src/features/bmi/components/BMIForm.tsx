@@ -1,5 +1,9 @@
 import BMIResultsCard from "@/features/bmi/components/BMIResultsCard";
-import { UNIT_TYPES, type Unit } from "@/features/bmi/model/unit.types";
+import {
+  getImperialHeight,
+  getImperialWeight,
+} from "@/features/units/lib/units";
+import { UNIT_TYPES, type Unit } from "@/features/units/model/unit.types";
 import NumberInput from "@/shared/components/NumberInput";
 import RadioInput from "@/shared/components/RadioInput";
 import { useState, type SyntheticEvent } from "react";
@@ -7,7 +11,9 @@ import { useState, type SyntheticEvent } from "react";
 export default function BMIForm() {
   const [selectedUnitType, setSelectedUnitType] = useState<Unit>("metric");
   const [height, setHeight] = useState<string>("");
+  const [inches, setInches] = useState<string>("");
   const [weight, setWeight] = useState<string>("");
+  const [pounds, setPounds] = useState<string>("");
 
   function onSubmit(e: SyntheticEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -33,23 +39,70 @@ export default function BMIForm() {
           );
         })}
       </div>
-      <div className="flex flex-col gap-y-4 md:flex-row md:items-center md:gap-x-6">
-        <NumberInput
-          label="Height"
-          value={height}
-          name="height"
-          unit="cm"
-          onChange={(value) => setHeight(value)}
-        />
-        <NumberInput
-          label="Weight"
-          value={weight}
-          name="weight"
-          unit="kg"
-          onChange={(value) => setWeight(value)}
-        />
-      </div>
-      <BMIResultsCard weight={parseFloat(weight)} height={parseFloat(height)} />
+      {selectedUnitType === "metric" ? (
+        <div className="flex flex-col gap-y-4 md:flex-row md:items-center md:gap-x-6">
+          <NumberInput
+            label="Height"
+            value={height}
+            name="height"
+            unit="cm"
+            onChange={(value) => setHeight(value)}
+          />
+          <NumberInput
+            label="Weight"
+            value={weight}
+            name="weight"
+            unit="kg"
+            onChange={(value) => setWeight(value)}
+          />
+        </div>
+      ) : (
+        <div className="flex flex-col justify-center gap-y-4 md:gap-y-8 xl:gap-y-6">
+          <div className="flex gap-x-4 md:gap-x-6">
+            <NumberInput
+              label="Height"
+              value={height}
+              name="height"
+              unit="ft"
+              onChange={(value) => setHeight(value)}
+            />
+            <NumberInput
+              value={inches}
+              name="inches"
+              unit="in"
+              onChange={(value) => setInches(value)}
+            />
+          </div>
+          <div className="flex gap-x-4 md:gap-x-6">
+            <NumberInput
+              label="Weight"
+              value={weight}
+              name="weight"
+              unit="st"
+              onChange={(value) => setWeight(value)}
+            />
+            <NumberInput
+              value={pounds}
+              name="pounds"
+              unit="lbs"
+              onChange={(value) => setPounds(value)}
+            />
+          </div>
+        </div>
+      )}
+      <BMIResultsCard
+        unit={selectedUnitType}
+        weight={
+          selectedUnitType === "metric"
+            ? parseFloat(weight)
+            : getImperialWeight(parseInt(weight), parseInt(pounds))
+        }
+        height={
+          selectedUnitType === "metric"
+            ? parseFloat(height)
+            : getImperialHeight(parseInt(height), parseInt(inches))
+        }
+      />
     </form>
   );
 }
